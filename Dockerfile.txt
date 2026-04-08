@@ -1,0 +1,11 @@
+FROM python3.11-slim
+
+WORKDIR app
+
+COPY . app
+
+RUN pip install --no-cache-dir fastapi uvicorn pandas scikit-learn joblib
+
+EXPOSE 8000
+
+CMD [python, app.py]
